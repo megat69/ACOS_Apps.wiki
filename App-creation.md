@@ -32,3 +32,19 @@ A few variables are needed for the app to work.
 **`min_size`** : The minimum size of the window, as a tuple like `(width, height)` or `None`.<br/>
 **`max_size`** : The maximum size of the window, as a tuple like `(width, height)` or `None`.<br/>
 **`default_size`** : The default size of the window, as a tuple like `(width, height)` or `None`.<br/>
+
+### Required functions
+#### `on_app_launch`
+Function syntax : 
+```python
+on_app_launch(frame:tk.Frame, width:int=100, height:int=100)
+```
+
+This function will be called when the app gets launched.
+
+You should fill it with your app's GUI content.
+
+***Parameters***<br/>
+**`frame`** : this parameter is your app's frame. You can basically use it as any tkinter frame.<br/>
+**`width`** : The frame's width.<br/>
+**`height`** : The frame's height.<br/>
