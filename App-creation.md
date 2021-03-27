@@ -48,3 +48,58 @@ You should fill it with your app's GUI content.
 **`frame`** : this parameter is your app's frame. You can basically use it as any tkinter frame.<br/>
 **`width`** : The frame's width.<br/>
 **`height`** : The frame's height.<br/>
+
+#### `on_file_open`
+Function syntax : 
+```python
+on_file_open(path)
+```
+With `path` being the path to the file.
+
+This function tells you when a file should be opened in your app.
+
+## The two ways of making an app
+To create your app, there are two ways :
+- You create it with Python ;
+- You create a webapp.
+
+If you want to create a regular app, you should use the python tkinter module.
+
+Otherwise, you can use the previously defined wepapp_generator API.
+
+Just add this function inside your `on_app_launch` function : 
+```python
+webapp_generator.launch(frame, "<YOUR APP URL>")
+```
+
+Still, it will freeze if there is no connection available.
+
+If you want to avoid that : 
+```python
+	if software_api.test_connection() is True:
+		if "no_connection_title" in globals():
+			globals()["no_connection_title"].pack_forget()
+			globals()["no_connection_title"].destroy()
+			globals()["no_connection_subtitle"].pack_forget()
+			globals()["no_connection_subtitle"].destroy()
+
+		# Launching webapp
+		webapp_generator.launch(frame, "<YOUR WEBAPP URL>")
+
+	else:
+		if not "no_connection_title" in globals():
+			globals()["no_connection_title"] = tk.Label(
+				frame,
+				text = "Oh No !",
+				font = ("Impact", 22)
+			)
+			globals()["no_connection_title"].pack()
+			globals()["no_connection_subtitle"] = tk.Label(
+				frame,
+				text = "Sounds like no connection is available...",
+				font = ("Impact", 14)
+			)
+			globals()["no_connection_subtitle"].pack()
+		# Testing again
+		frame.after(5000, on_app_launch, frame, width, height)
+```
